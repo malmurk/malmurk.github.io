@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cătălin Friptu</title>
-<meta name="description" content="Cătălin Friptu, Targeting AI / LLM engineering roles: evals, ML + LLM systems, agentic engineering. Chișinău, Moldova; remote.">
+<meta name="description" content="Cătălin Friptu, junior AI engineer: LLM tools, retrieval, model testing. Chișinău, Moldova.">
 <style>
   :root {
     --text: #1d232b;
@@ -69,8 +69,8 @@
 
 <header>
   <h1>Cătălin Friptu</h1>
-  <p class="role">Targeting AI / LLM engineering roles: evals, ML + LLM systems, agentic engineering</p>
-  <p class="where">Chișinău, Moldova (UTC+2/+3) · Remote · EU (Romanian) citizen · B2B contract or EOR</p>
+  <p class="role">Looking for a junior AI engineer role: LLM tools, retrieval, model testing</p>
+  <p class="where">Chișinău, Moldova (UTC+2/+3) · Open to remote</p>
   <ul class="links">
     <li><a class="btn" href="cv.pdf">Download CV (PDF)</a></li>
     <li><a href="mailto:friptu.05@gmail.com">friptu.05@gmail.com</a></li>
@@ -83,9 +83,9 @@
   <h2>Selected results</h2>
   <div class="results">
     <ul>
-      <li><b>84.8%</b> acceptable-set accuracy on product categorization into a 3,520-leaf taxonomy, against 47.4% for the previous model. Pre-registered blind test of 599 supplier rows, 95% CI 81.7–87.5.</li>
-      <li><b>60.8%</b> of test rows end auto-assigned and correct with no human touch, at $0.04 of OpenAI spend per 1,000 rows and about 110 ms per row on CPU.</li>
-      <li>A marketplace buyer app at release candidate, with about 2,800 test cases and 72 Maestro end-to-end flows behind one command.</li>
+      <li><b>84.8%</b> acceptable-set accuracy on product categorization into a 3,520-leaf taxonomy, against 47.4% for the previous version. Test set of 599 supplier rows, fixed in advance and scored once, 95% CI 81.7–87.5.</li>
+      <li><b>60.8%</b> of test rows qualify for auto-assignment and are correct, at $0.04 of OpenAI spend per 1,000 rows and about 110 ms per row on CPU.</li>
+      <li>A marketplace buyer app at release candidate, with about 3,000 test cases and 72 Maestro end-to-end flows.</li>
     </ul>
   </div>
   <p class="note" style="margin-top:14px">I design the system and set the evaluation bar. Claude Code agents write most of the code; I own verification and decide what ships. Both main repositories are private; I can walk through the code on a call.</p>
@@ -97,25 +97,25 @@
   <article>
     <h3>Hybrid ML + LLM product categorization</h3>
     <p class="meta">Pilot project for a Moldovan e-commerce marketplace · May 2026 – present</p>
-    <p>Supplier listings arrive in Romanian, Russian and English and have to land in the right leaf of a 3,520-category taxonomy. Six candidate sources, including a fine-tuned multilingual encoder, lexical matching and bge-m3 nearest neighbours, feed an MLP ranker with isotonic calibration. The calibrated score decides whether a row is assigned automatically, goes to a constrained LLM choice among the candidates, or goes to a person.</p>
-    <p>The taxonomy has duplicate leaves, so the metric counts any answer from the acceptable set. Gold labels came from blind LLM double labelling with adjudication, and the test set was fixed in advance and read once. At the automatic tier, 63.6% of rows go out at 95.5% precision.</p>
-    <p><span class="label">Limits.</span> The 84.8% is an in-supplier figure: without a supplier's own rows in the index, the ranker's top-1 on that supplier fell from 80.7% to 45.7%. On 300 rows from sources the system had never indexed it scores 79.0%, short of my target. It has been evaluated offline; deployment is not confirmed.</p>
-    <p class="stack">Python, PyTorch, Transformers, scikit-learn, ONNX Runtime, ROCm, bge-m3, OpenAI API, FastAPI, MariaDB, Docker</p>
+    <p>Supplier listings have to land in the right leaf of a 3,520-category taxonomy. Several candidate sources, including a model I fine-tuned on my own GPU and bge-m3 nearest neighbours, are fused and ranked by an MLP with isotonic calibration. The calibrated score decides whether a row qualifies for auto-assignment, goes to a constrained LLM choice among the candidates (about one row in five), or goes to a person. In the real integration a person still approves every row.</p>
+    <p>The taxonomy has duplicate leaves, so the metric counts any answer from the acceptable set. The test set was fixed in advance and scored once, with Wilson confidence intervals. 63.6% of rows qualify for auto-assignment at 95.5% precision.</p>
+    <p><span class="label">Limits.</span> The 84.8% is an in-supplier figure: in a leave-one-supplier-out test, without a supplier's own rows in the index, the ranker's top-1 on that supplier fell from 80.7% to 45.7%. On 300 rows from sources the system had never indexed it scores 79.0%. It has been evaluated offline and is still a pilot.</p>
+    <p class="stack">Python, PyTorch, scikit-learn, ONNX Runtime (INT8), ROCm, bge-m3, OpenAI API, FastAPI, MariaDB, Docker</p>
   </article>
 
   <article>
     <h3>Agent-orchestrated delivery of a marketplace buyer app</h3>
     <p class="meta">Pilot project for a Moldovan multi-seller marketplace · May 2026 – present</p>
-    <p>A React Native / TypeScript buyer app built by two developers, now a release candidate. The app itself has no AI features; the AI is in how it was delivered. An orchestrator hands work to builder, API-contract-auditor and adversarial-reviewer subagents, each in its own git worktree. Across 26 tracked campaigns, 1,202 of 1,550 commits are co-authored with Claude Code.</p>
-    <p>One command runs type checks, lint, unit tests, import-cycle and translation-parity checks, then the Maestro flows on a fresh emulator. One audit found that the HTTP client's retry default could resend a checkout request after a network drop and duplicate an order; retries are now limited to idempotent requests and pinned by a test.</p>
-    <p><span class="label">Limits.</span> Not yet published in the app stores.</p>
-    <p class="stack">TypeScript, Expo / React Native, TanStack Query, Zustand, Jest, Maestro, EAS, Claude Code subagents</p>
+    <p>A React Native / TypeScript buyer app (Expo SDK 58), now a release candidate. The app itself has no AI features; the AI is in how it was delivered. An orchestrator hands work to builder, API-contract-auditor and adversarial-reviewer subagents, each in its own git worktree. Across 28 dated campaigns, 1,246 of 1,595 commits are co-authored with Claude Code, with 46 written design decisions (ADRs).</p>
+    <p>About 3,000 test cases and 72 Maestro end-to-end flows cover it, and a device-lock plugin keeps parallel agents off the same emulator. Two audits (pre-launch risk; security, reliability and performance) reviewed it. One review found that the HTTP client's retry default could resend a checkout request after a network drop and duplicate an order; retries are now limited to idempotent requests and pinned by a test.</p>
+    <p><span class="label">Limits.</span> Not yet published in the app stores (no developer accounts yet).</p>
+    <p class="stack">TypeScript, Expo / React Native, Maestro, Claude Code subagents, git worktrees</p>
   </article>
 
   <article>
     <h3>Supporting: agent harness and federated RAG</h3>
     <p class="meta">Personal tooling · May 2026 – present · <a href="https://github.com/malmurk/agent-ops-harness">github.com/malmurk/agent-ops-harness</a></p>
-    <p>The hooks, skills and retrieval I use to run the agents above. Federated retrieval over five knowledge bases, with bge-m3 embeddings served on my own GPU. On a 20-query evaluation with a Romanian/Russian subset, switching the embedding model and fixing a chunking bug took recall@1 from 0.467 to 0.733 and MRR from 0.598 to 0.771.</p>
+    <p>The hooks, skills and retrieval I use to run the agents above. Federated retrieval across my project knowledge bases, with bge-m3 embeddings served on my own GPU at no API cost. On a 20-query evaluation with a Romanian/Russian subset, switching the embedding model and fixing a chunking bug took recall@1 from 0.467 to 0.733 and MRR from 0.598 to 0.771.</p>
   </article>
 </section>
 
@@ -124,13 +124,25 @@
   <article>
     <h3>Support Engineer, Stefanini EMEA</h3>
     <p class="meta">Chișinău · Mar 2026 – present</p>
-    <p>Working a live EMEA ticket queue: reproduce the problem, narrow it down, and write an escalation an engineer can act on.</p>
+    <p>Handle 20–30 calls or messages and 20–30 tickets a day, each to a fix or escalation. Reproduce each problem, narrow it down, and write an escalation an engineer can act on.</p>
+  </article>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <article>
+    <h3>Bachelor's in Informatics (in progress), ULIM</h3>
+    <p class="meta">Chișinău · 2025 – 2029, alongside the Stefanini job</p>
+  </article>
+  <article>
+    <h3>Database Administration diploma, CEITI</h3>
+    <p class="meta">Chișinău · 2021 – 2025</p>
   </article>
 </section>
 
 <section>
   <h2>Contact</h2>
-  <p>Email <a href="mailto:friptu.05@gmail.com">friptu.05@gmail.com</a>, or find me on <a href="https://www.linkedin.com/in/catalin-friptu-437026270">LinkedIn</a> and <a href="https://github.com/malmurk">GitHub</a>. Romanian and Russian native, English B2–C1.</p>
+  <p>Email <a href="mailto:friptu.05@gmail.com">friptu.05@gmail.com</a>, or find me on <a href="https://www.linkedin.com/in/catalin-friptu-437026270">LinkedIn</a> and <a href="https://github.com/malmurk">GitHub</a>. Romanian and Russian native, English C2 (EF SET certificate).</p>
   <p><a href="cv.pdf">Download CV (PDF)</a></p>
 </section>
 
