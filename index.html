@@ -83,7 +83,7 @@
   <h2>Selected results</h2>
   <div class="results">
     <ul>
-      <li><b>84.8%</b> acceptable-set accuracy on product categorization into a 3,520-leaf taxonomy, against 47.4% for the previous version. Test set of 599 supplier rows, fixed in advance and scored once, 95% CI 81.7–87.5.</li>
+      <li><b>84.8%</b> acceptable-set accuracy on product categorization into a 3,520-leaf taxonomy, against 47.4% for the previous version. Test set of 599 supplier rows, fixed in advance and scored once, Wilson interval 81.7–87.5.</li>
       <li><b>60.8%</b> of test rows qualify for auto-assignment and are correct, at $0.04 of OpenAI spend per 1,000 rows and about 110 ms per row on CPU.</li>
       <li>A marketplace buyer app at release candidate, with about 3,000 test cases and 72 Maestro end-to-end flows.</li>
     </ul>
@@ -99,7 +99,7 @@
     <p class="meta">Pilot project for a Moldovan e-commerce marketplace · May 2026 – present</p>
     <p>Supplier listings have to land in the right leaf of a 3,520-category taxonomy. Several candidate sources, including a model I fine-tuned on my own GPU and bge-m3 nearest neighbours, are fused and ranked by an MLP with isotonic calibration. The calibrated score decides whether a row qualifies for auto-assignment, goes to a constrained LLM choice among the candidates (about one row in five), or goes to a person. In the real integration a person still approves every row.</p>
     <p>The taxonomy has duplicate leaves, so the metric counts any answer from the acceptable set. The test set was fixed in advance and scored once, with Wilson confidence intervals. 63.6% of rows qualify for auto-assignment at 95.5% precision.</p>
-    <p><span class="label">Limits.</span> The 84.8% is an in-supplier figure: in a leave-one-supplier-out test, without a supplier's own rows in the index, the ranker's top-1 on that supplier fell from 80.7% to 45.7%. On 300 rows from sources the system had never indexed it scores 79.0%. It has been evaluated offline and is still a pilot.</p>
+    <p><span class="label">Limits.</span> The 84.8% is an in-supplier figure for this version: in a leave-one-supplier-out test on one supplier's development rows, without that supplier's own rows in the index, the ranker's top-1 fell from 80.7% to 45.7%. On 300 rows from sources the system had never indexed, the same version scores 79.0%. It has been evaluated offline and is still a pilot.</p>
     <p class="stack">Python, PyTorch, scikit-learn, ONNX Runtime (INT8), ROCm, bge-m3, OpenAI API, FastAPI, MariaDB, Docker</p>
   </article>
 
